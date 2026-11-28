@@ -1,0 +1,35 @@
+# Runs the project's checks on GitHub's servers for every push and pull request.
+name: policy
+
+on:
+  push:
+  pull_request:
+
+# The job only needs to read the code.
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install pytest
+        run: python -m pip install pytest
+
+      # Any step that exits with a non-zero code fails the build and stops the job.
+      - name: Run the tests
+        run: python -m pytest
+
+      - name: Run the route origin validator
+        run: python validate.py
+
+      - name: Lint the router configs
+        run: python lint_configs.py
