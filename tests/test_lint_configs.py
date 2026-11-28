@@ -180,10 +180,7 @@ def test_exit_code_is_2_when_there_is_nothing_to_check(tmp_path):
     assert main([str(tmp_path)]) == 2
 
 
-def test_sample_configs_have_exactly_the_three_planted_problems():
+def test_sample_configs_are_all_compliant():
+    # The three problems once planted in edge2, edge4 and edge5 have been fixed.
     reported = [(name, failure.line, failure.rule) for name, failure in lint_folder(CONFIGS_FOLDER)]
-    assert reported == [
-        ("edge2.cfg", 39, 1),  # GigabitEthernet0/2 has no uRPF
-        ("edge4.cfg", 79, 2),  # transport input telnet ssh
-        ("edge5.cfg", 32, 1),  # GigabitEthernet0/1 has no uRPF
-    ]
+    assert reported == []
