@@ -1,5 +1,10 @@
 # Northlake Fiber routing policy pipeline (prototype)
 
+
+Abeir Hersi · CST 648 Communication and Network Security, Week 4 · Concordia University St. Paul
+
+I built this live with Claude Code. I wrote the prompts, chose the test cases and the answer key, checked every result against it, and made the design decisions listed under "What went wrong". The agent wrote the code.
+
 A small prototype for Northlake Fiber, an ISP with about 60 business customers.
 It checks two things automatically on every push and pull request:
 
@@ -145,6 +150,7 @@ These are shortened; the wording of the originals was more detailed.
 - **A test had to change with the fix.** One test pinned the sample configs
   to exactly the three planted problems. When the configs were fixed it
   failed, and it now expects all six to be compliant.
+  - **I misread a result.** On camera I said the tests still passed after the break. The output actually showed 6 of 16 failing, so the tests did catch the bug. The video shows a correction.
 
 ## How each check maps to a MANRS action
 
@@ -194,3 +200,7 @@ actions.
 - AS path checks, route leaks and BGP session security
 - Monitoring and alerting on live routing changes
 - Secrets, user accounts and logging on the devices
+
+  ## My takeaway
+
+I would trust this pipeline to run these rule checks on every change. A person still has to decide on exceptions, like a customer whose ROA is wrong. Checking the agent's work took the most care: I misread one result, and the agent made rule 6 broader than I wrote it, which turned out to be the better rule.
